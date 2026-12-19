@@ -71,6 +71,14 @@ SECTION 3: NETWORK AND SYSTEM SECURITY
 - OSI model, subnetting
 - TCP three-way handshake
 
+20-21 December: L3/L4/L7 Attacks
+- SYN flood
+- UDP flood
+- ICMP flood
+- HTTP flood
+- DNS amplification
+- DDoS investigation and mitigation
+
 Topics:
 - Secure Network Architecture
 - Linux System Hardening
