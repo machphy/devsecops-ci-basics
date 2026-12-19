@@ -64,6 +64,13 @@ Status: In Progress
 SECTION 3: NETWORK AND SYSTEM SECURITY
 ====================================
 
+17-19 December: Networking Fundamentals
+- TCP/IP, UDP, ICMP
+- DNS, DHCP, NAT
+- BGP, ASN, routing
+- OSI model, subnetting
+- TCP three-way handshake
+
 Topics:
 - Secure Network Architecture
 - Linux System Hardening
