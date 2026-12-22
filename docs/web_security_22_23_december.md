@@ -69,3 +69,19 @@ loopback destinations, internal hostnames, and cloud metadata access.
 Mitigate SSRF with destination allowlists, resolved-IP validation, blocking
 private and link-local destinations unless explicitly required, outbound access
 restrictions, redirect validation, and network segmentation.
+
+## HTTP, HTTPS, and TLS
+
+HTTP communicates over the application layer on port 80 and does not itself
+provide encryption. HTTPS is HTTP protected by TLS on port 443. TLS provides
+confidentiality, integrity, and server authentication.
+
+During a TLS handshake, the client sends supported parameters, the server
+selects settings and presents its certificate, the identities and keys are
+established, and both sides derive session keys for encrypted communication.
+The description may simplify modern TLS 1.3 details but should preserve the
+main security properties.
+
+Useful interview terms include SSL (deprecated), TLS, certificate, Certificate
+Authority (CA), Server Name Indication (SNI), and TLS termination at an edge or
+proxy.
