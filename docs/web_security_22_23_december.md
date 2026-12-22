@@ -24,3 +24,18 @@ code.
 > It detects attacks such as SQL injection and cross-site scripting, then allows,
 > blocks, challenges, logs, or rate-limits requests. It is an additional layer
 > and must be used together with secure application design.
+
+## SQL Injection
+
+SQL injection occurs when an application uses untrusted input to alter database
+queries. Potential impacts include authentication bypass, unauthorized data
+access, data modification or deletion, and sensitive information exposure.
+
+Common types include in-band, error-based, union-based, blind, and time-based
+SQL injection. Investigate suspicious SQL keywords, unusual parameters,
+database errors, repeated suspicious requests, WAF rule matches, and application
+logs.
+
+Mitigation includes parameterized queries, input validation, least-privilege
+database accounts, secure error handling, secure application code, and
+appropriately scoped WAF rules.
