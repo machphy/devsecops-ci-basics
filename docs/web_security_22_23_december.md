@@ -85,3 +85,17 @@ main security properties.
 Useful interview terms include SSL (deprecated), TLS, certificate, Certificate
 Authority (CA), Server Name Indication (SNI), and TLS termination at an edge or
 proxy.
+
+## API Security
+
+APIs allow software systems to exchange data over defined interfaces. Common
+risks include broken authentication, broken object-level authorization (BOLA),
+excessive data exposure, injection, lack of rate limiting, and sensitive data
+exposure.
+
+Protect APIs with strong authentication, object-level authorization checks,
+OAuth 2.0 or OpenID Connect when appropriate, input validation, schema validation,
+HTTPS/TLS, sensitive-data minimization, rate limiting, and detailed monitoring.
+
+Investigate endpoint access, authentication failures, authorization violations,
+request patterns, response codes, and unusual data returned by API responses.
