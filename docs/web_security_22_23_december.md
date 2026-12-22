@@ -113,3 +113,25 @@ traffic baselines, bursts, client identity, and customer-specific needs.
 
 Rate limiting is distinct from WAF inspection: a WAF identifies malicious
 content and patterns, while rate limiting controls request frequency.
+
+## False-Positive Investigation
+
+A false positive occurs when legitimate activity is incorrectly classified as
+malicious. It differs from a false negative, where an attack is incorrectly
+allowed. True positives and true negatives represent correct detection and
+allow decisions.
+
+For a reported blocked login or other customer impact:
+
+1. Identify the affected endpoint, users, source IPs, and start time.
+2. Review the WAF rule ID, action, URI, method, timestamp, and relevant logs.
+3. Validate whether the request is malicious and whether an application
+   deployment changed request formats.
+4. Compare the affected rule across multiple legitimate requests.
+5. Apply a narrowly scoped exception or tune the exact rule, parameter, or
+   endpoint after validation.
+6. Test legitimate traffic, monitor malicious traffic, and document the
+   incident and result.
+
+Do not disable the entire WAF without evidence. A complete disable may restore
+legitimate traffic but also remove protection from real attacks.
