@@ -99,3 +99,17 @@ HTTPS/TLS, sensitive-data minimization, rate limiting, and detailed monitoring.
 
 Investigate endpoint access, authentication failures, authorization violations,
 request patterns, response codes, and unusual data returned by API responses.
+
+## Rate Limiting
+
+Rate limiting controls how frequently a client, user, IP address, or API key can
+make requests. It can reduce brute-force attempts, API abuse, request floods,
+and denial of service pressure. HTTP 429 means Too Many Requests, and a
+`Retry-After` header may explain when to retry.
+
+Common algorithms include fixed window, sliding window, token bucket, and leaky
+bucket. Production limits should account for endpoint sensitivity, normal
+traffic baselines, bursts, client identity, and customer-specific needs.
+
+Rate limiting is distinct from WAF inspection: a WAF identifies malicious
+content and patterns, while rate limiting controls request frequency.
