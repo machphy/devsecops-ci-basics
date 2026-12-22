@@ -55,3 +55,17 @@ XSS rule matches.
 Mitigation includes context-aware output encoding, input validation, a
 Content Security Policy, secure cookie attributes, safe DOM handling, and
 appropriately scoped WAF rules.
+
+## Server-Side Request Forgery
+
+Server-Side Request Forgery (SSRF) tricks an application server into making
+unintended requests to internal or external destinations. It can expose private
+services, cloud metadata, internal information, or resources reachable only
+from the application network.
+
+Investigate URL parameters, unexpected outbound connections, private or
+loopback destinations, internal hostnames, and cloud metadata access.
+
+Mitigate SSRF with destination allowlists, resolved-IP validation, blocking
+private and link-local destinations unless explicitly required, outbound access
+restrictions, redirect validation, and network segmentation.
