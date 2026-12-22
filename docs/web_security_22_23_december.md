@@ -39,3 +39,19 @@ logs.
 Mitigation includes parameterized queries, input validation, least-privilege
 database accounts, secure error handling, secure application code, and
 appropriately scoped WAF rules.
+
+## Cross-Site Scripting
+
+Cross-Site Scripting (XSS) lets an attacker execute malicious scripts in a
+victim's browser within a trusted website's context. Stored XSS persists on a
+server or in a database, reflected XSS returns from a request, and DOM-based
+XSS arises from client-side JavaScript manipulation.
+
+XSS can compromise sessions, expose data, perform unauthorized browser actions,
+alter page content, or support phishing. Investigate script-related request
+content, suspicious URL parameters, unexpected JavaScript execution, and WAF
+XSS rule matches.
+
+Mitigation includes context-aware output encoding, input validation, a
+Content Security Policy, secure cookie attributes, safe DOM handling, and
+appropriately scoped WAF rules.
