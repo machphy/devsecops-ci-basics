@@ -135,3 +135,53 @@ For a reported blocked login or other customer impact:
 
 Do not disable the entire WAF without evidence. A complete disable may restore
 legitimate traffic but also remove protection from real attacks.
+
+## Practical Interview Scenarios
+
+### SQL Injection Alert
+
+For a suspicious SQL injection alert, review matched parameters, endpoint,
+timestamp, source, WAF rule ID, application logs, database errors, and repeated
+activity. Verify whether the request contains attacker-controlled SQL syntax or
+matches legitimate application data.
+
+### XSS False Positive
+
+Confirm the matched rule and request context, inspect the response and application
+format, test the same flow safely, and compare results across users. If
+confirmed, tune only the relevant rule, parameter, or endpoint.
+
+### SSRF Detection
+
+Suspect SSRF when an application server makes unexpected outbound requests to
+private addresses or cloud metadata. Investigate URL inputs, redirects, DNS
+resolution, destination addresses, and application/server network logs.
+
+### API Abuse
+
+Determine whether a 20x request increase is a legitimate usage spike or abuse.
+Compare baselines, endpoint sensitivity, client identity, user-agent, geography,
+response codes, authentication failures, and traffic distribution before
+applying targeted limits or blocks.
+
+### TLS Certificate Error
+
+Check certificate and chain validity, hostname/SAN coverage, expiry, issuer,
+TLS policy, SNI routing, and DNS or proxy configuration.
+
+## Interview Revision Checklist
+
+| Topic | Core Purpose |
+| --- | --- |
+| WAF | Detect and control malicious HTTP/HTTPS requests |
+| SQL injection | Prevent database-query manipulation |
+| XSS | Prevent malicious script execution in a browser |
+| SSRF | Prevent unintended server-side outbound requests |
+| HTTP/HTTPS | Understand plain versus TLS-protected web communication |
+| TLS | Provide confidentiality, integrity, and authentication |
+| API security | Protect interfaces, identities, authorization, and data |
+| Rate limiting | Control request frequency |
+| False positive | Avoid incorrectly blocking legitimate traffic |
+
+For each attack, practise a 60-90 second explanation covering cause, impact,
+detection indicators, and mitigation.
