@@ -162,3 +162,88 @@ Monitor origin changes, unexpected route announcements, route flapping,
 unexpected AS paths, and regional traffic shifts. Validate announcements through
 RPKI and ROA checks and coordinate with the upstream provider or NOC during
 containment.
+
+# 28-31 December: Secure Infrastructure and Monitoring
+
+## Topics
+
+- Secure network architecture
+- Linux system hardening
+- Microsoft Windows hardening
+- Active Directory hardening
+- Network device hardening
+- Network security protocols
+- Virtualization and containers
+- Cloud security fundamentals
+- Auditing and monitoring
+
+## Secure network architecture
+
+Use segmentation and least-privilege access between systems and trust zones.
+Common controls include VLAN or subnet isolation, firewall policy, private
+application tiers, restricted management networks, and secure jump hosts.
+
+Design the architecture around identity, exposure, data classification, and
+failure containment. Public ingress should pass through controlled edge
+services, while internal services should not be reachable unless required.
+
+## System hardening
+
+### Linux
+
+- Use a supported distribution and keep packages patched.
+- Remove unnecessary services and packages.
+- Restrict SSH authentication and management access.
+- Enable disk and log protections and least-privilege service accounts.
+- Use file-integrity monitoring and centralized audit logs.
+- Apply firewall rules and SELinux or AppArmor controls where available.
+
+### Windows
+
+- Maintain supported builds and regular patching.
+- Enable Microsoft Defender and application-control policies.
+- Restrict local administrator membership and remote management.
+- Use security baselines, audit policies, Credential Guard, and secure boot.
+- Monitor Windows Event Logs and PowerShell activity.
+
+## Active Directory hardening
+
+- Protect Domain Admin and Enterprise Admin memberships.
+- Use tiered administration and separate privileged workstations.
+- Require multifactor authentication for privileged access.
+- Disable or restrict NTLM, legacy protocols, and insecure delegation.
+- Review service accounts and identify privileged, stale, or over-provisioned
+  identities.
+- Monitor authentication anomalies, replication changes, group changes, and
+  Domain Controller events.
+
+## Network device and protocol hardening
+
+- Replace default credentials and restrict management interfaces.
+- Prefer SSH, HTTPS, SNMPv3, and signed configuration updates.
+- Disable unused ports, protocols, Telnet, HTTP management, and unnecessary
+  services.
+- Use centralized configuration, version control, backups, and change review.
+- Protect routing, DNS, DHCP, and time synchronization from unauthorized changes.
+- Apply NTP authentication and DNSSEC or secure resolvers where appropriate.
+
+## Virtualization and container security
+
+Keep hypervisor and container runtimes patched. Separate tenant workloads,
+restrict privileged containers, use minimal images, sign or verify artifacts,
+and enforce resource and network controls.
+
+Container monitoring should collect workload identity, image provenance,
+runtime behavior, Kubernetes API audit events, network flows, and
+pod/container events.
+
+## Cloud security fundamentals
+
+Apply least-privilege IAM, organization-level guardrails, private service
+endpoints, encryption, centralized logging, secrets management, and workload
+identity. Review public storage, security groups, identity policies, and
+management-plane exposure continuously.
+
+Enable cloud audit logs such as activity, control-plane, and data-plane logs.
+Send security events to a central SIEM or log platform and test alert detection
+and response workflows.
