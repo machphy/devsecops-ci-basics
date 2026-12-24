@@ -390,3 +390,179 @@ If the contract's clock and conditions apply, this may be an SLA breach.
 
 > I would first assess each incident based on business impact, severity, affected services and SLA requirements. I would prioritise the most critical customer-impacting incident, ensure other incidents are assigned and tracked, and escalate when additional support is needed. I would continuously monitor SLA timers and maintain communication with affected customers.
 
+
+# **Part 5: Runbooks and Incident Tickets**
+Important operational knowledge
+
+## **1. What is a Runbook?**
+Runbook ek documented, step-by-step operational guide hota hai jo analysts ko particular incident ya technical issue handle karne mein help karta hai.
+
+Simple language mein:
+
+**Runbook = What to check + How to investigate + What action to take + When to escalate.**
+
+Example: Linux server par repeated SSH login failures detect hue.
+
+SOC runbook mein ye steps ho sakte hain:
+
+1. Alert timestamp check karo.
+2. Source IP identify karo.
+3. Username identify karo.
+4. Failed login count check karo.
+5. Successful login ke evidence correlate karo.
+6. Check karo IP known malicious hai ya nahi.
+7. Approved policy ke according block/escalate karo.
+8. Incident ticket update karo.
+
+## **2. Runbook vs Playbook**
+Dono similar hain, lekin difference samjho.
+
+Runbook | Playbook
+
+Step-by-step operational instructions | Broader response strategy/workflow
+
+Usually focused on a specific task | Can cover multiple investigation stages
+
+Can be manual | Can be manual or automated
+
+Defines what analyst should do | Defines how response should proceed
+
+Example:
+
+- Runbook: How to investigate SSH brute-force alerts.
+- Playbook: Complete compromised-account response workflow, including investigation, containment, credential reset and recovery.
+Cortex XSOAR mein automated playbooks use kiye ja sakte hain.
+
+## **3. What is an Incident Ticket?**
+Incident ticket ek official record hai jisme security incident ki details, investigation, actions aur resolution document kiye jaate hain.
+
+Ticket tools ke examples:
+
+- ServiceNow.
+- Jira Service Management.
+- Internal SOC ticketing platforms.
+
+## **4. What should an incident ticket contain?**
+
+## **Example incident ticket**
+**INC-2026-00125**
+
+P1 – Critical
+
+**Title**
+
+Unusual high-volume HTTP traffic affecting customer website.
+**Incident details**
+
+- Customer: Example Enterprise
+- Affected service: Web application
+- Detection source: WAF / monitoring alert
+- First observed: 10:30 UTC
+- Status: Investigating
+**Evidence**
+- Increased HTTP requests per second.
+- Multiple suspicious request patterns.
+- Elevated application response latency.
+**Investigation**
+- Traffic baseline compared.
+- Affected endpoints identified.
+- Legitimate versus suspicious traffic reviewed.
+**Actions**
+- Relevant WAF events reviewed.
+- Targeted rate-limiting policy evaluated/applied as authorised.
+- Traffic and application health monitored.
+**Communication**
+- Customer acknowledged.
+- Next update scheduled.
+**Ownership**
+- Assigned analyst/team.
+- Escalation contact.
+- Next action and due time.
+
+### **Important incident ticket fields**
+
+Field | Purpose
+
+Incident ID | Unique identification
+
+Title | Short description
+
+Severity | Impact level
+
+Timestamp | Event timeline
+
+Source | Detection source
+
+Affected assets | Systems/services impacted
+
+Evidence | Logs, IPs, events
+
+Actions | Steps performed
+
+Status | Current progress
+
+Owner | Responsible analyst
+
+Escalation | Team/person assigned
+
+Resolution | Final outcome
+
+## **5. Incident ticket statuses**
+Common workflow:
+
+**1**
+
+**New**
+
+Incident created.
+
+**2**
+
+**Assigned**
+
+Owner/team assigned.
+
+**3**
+
+**Investigating**
+
+Evidence and impact being analysed.
+
+**4**
+
+**Mitigating**
+
+Containment or remediation in progress.
+
+**5**
+
+**Resolved**
+
+Service or security issue addressed.
+
+**6**
+
+**Closed**
+
+Documentation and closure completed.
+
+Actual ticket status names vary between organizations.
+
+### **What is a good incident handover?**
+Suppose tumhari shift finish ho rahi hai aur incident abhi active hai.
+
+Next analyst ko ye information do:
+
+- Current incident status.
+- What happened and when.
+- Investigation already completed.
+- Evidence collected.
+- Mitigation already applied.
+- What remains unresolved.
+- Customer communication status.
+- SLA deadline and next update time.
+- Next recommended action.
+**Interview answer:**
+
+> A runbook provides documented steps for handling a specific operational or security scenario, while an incident ticket records the incident, evidence, investigation, actions and resolution. I would keep tickets accurate and updated throughout the incident lifecycle. During shift handover, I would communicate the current status, completed actions, pending tasks, SLA deadlines and next steps to ensure continuity.
+
