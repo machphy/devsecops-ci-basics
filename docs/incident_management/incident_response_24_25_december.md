@@ -1304,3 +1304,49 @@ Check:
 - DNS propagation or configuration.
 - Whether failure is local or widespread.
 
+
+# **Part 9: Full Cloudflare Incident Scenario**
+Interview-level scenario
+Imagine you are working as a Response Engineer at Cloudflare Managed Defense Center.
+
+At 10:00 AM, you receive an alert:
+
+**Customer website is experiencing a sudden increase in traffic and is becoming unavailable.**
+
+What will you do?
+
+## **Your incident response workflow**
+
+1. **10:00 – Alert received**
+
+Acknowledge the alert and create/update the incident ticket. Check the customer's SLA and severity.
+2. **10:02 – Initial triage**
+
+Compare current traffic against baseline. Review bandwidth, packets per second and HTTP requests per second.
+3. **10:05 – Attack investigation**
+
+Identify whether traffic is L3/L4 or L7. Review source distribution, ports, request paths and WAF events.
+4. **10:10 – Escalation**
+
+Involve the appropriate specialist team if the incident exceeds your authority or requires deeper investigation.
+5. **10:12 – Mitigation**
+
+Apply appropriate DDoS protection, filtering, WAF rules or rate limiting, according to the incident evidence and authorised policy.
+6. **10:15 onwards – Monitoring**
+
+Check whether traffic has stabilised, the application is recovering and legitimate users can access the website.
+7. **After recovery – Documentation**
+
+Update the incident timeline, customer communication, mitigation actions and RCA requirements.
+These are illustrative investigation timestamps, not Cloudflare's actual SLA commitments.
+
+### **Interview-ready answer**
+
+> First, I would acknowledge the alert and check the customer's severity and SLA requirements. I would compare the current traffic with the normal baseline and identify whether the issue is related to a Layer 3, Layer 4 or Layer 7 attack.
+> 
+> I would then analyse network traffic, source distribution, request patterns and relevant security events to validate the incident and understand its impact.
+> 
+> Based on the findings, I would apply the appropriate mitigation using available DDoS protection, filtering, WAF rules or rate limiting, within my authorisation. If the incident requires advanced investigation, I would escalate it to the relevant team while maintaining ownership and documentation.
+> 
+> Finally, I would continuously monitor service availability, validate that legitimate traffic is not being blocked, communicate updates to the customer and document the incident for RCA.
+
