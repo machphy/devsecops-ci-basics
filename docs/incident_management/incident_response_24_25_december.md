@@ -683,3 +683,504 @@ Recommends prevention | Records outcome and resolution
 
 > Root Cause Analysis is the process of identifying the underlying reason an incident occurred. I would build an accurate incident timeline, review logs and monitoring data, identify the actual cause and contributing factors, and recommend corrective and preventive actions. The objective is not only to resolve the incident but also to prevent recurrence.
 
+
+# **Part 7: Linux and Bash Commands**
+Practical technical interview preparation
+Ye section tumhare liye particularly relevant hai because tum Ubuntu aur Bash-based security projects par bhi kaam karte ho.
+
+Cloudflare role mein Linux command-line knowledge troubleshooting, log analysis, network investigation aur automation ke liye useful hai.
+
+## **1. Basic Linux navigation commands**
+
+Command | Purpose
+
+`pwd` | Current directory
+
+`ls -lah` | List files with details
+
+`cd /var/log` | Change directory
+
+`mkdir test` | Create directory
+
+`touch file.txt` | Create empty file
+
+`cp a.txt b.txt` | Copy file
+
+`mv a.txt b.txt` | Move/rename file
+
+`rm file.txt` | Delete file
+
+`cat file.txt` | Display file content
+
+`less file.txt` | Read large file
+
+`head file.txt` | First 10 lines
+
+`tail file.txt` | Last 10 lines
+
+### **Important: Real-time logs**
+
+```
+tail -f /var/log/syslog
+```
+
+Meaning: Continuously display new log entries as they are written.
+
+Other useful command:
+
+```
+tail -n 100 /var/log/syslog
+```
+
+Last 100 lines display karega.
+
+## **2. Log investigation commands**
+Linux troubleshooting mein logs bahut important hain.
+
+Common log locations:
+
+Log file | Purpose
+
+`/var/log/syslog` | General system logs on Ubuntu
+
+`/var/log/auth.log` | Authentication and sudo events
+
+`/var/log/kern.log` | Kernel messages, if configured
+
+`/var/log/nginx/access.log` | Nginx access logs
+
+`/var/log/nginx/error.log` | Nginx error logs
+
+### **Search specific keyword**
+
+```
+grep "Failed password" /var/log/auth.log
+```
+
+SSH failed password entries search karega.
+
+### **Count failed login attempts**
+
+```
+grep -c "Failed password" /var/log/auth.log
+```
+
+### **Case-insensitive search**
+
+```
+grep -i "error" /var/log/syslog
+```
+
+### **Search multiple patterns**
+
+```
+grep -E "error|failed|denied" /var/log/syslog
+```
+
+### **Last 50 failed login entries**
+
+```
+grep "Failed password" /var/log/auth.log | tail -n 50
+```
+
+### **Find a specific IP address**
+
+```
+grep "192.0.2.10" /var/log/auth.log
+```
+
+`192.0.2.10` yahan documentation/example IP hai. Actual investigation mein observed IP use karna.
+
+## **3. Process and system monitoring**
+
+Command | Purpose
+
+`top` | Live process and resource monitoring
+
+`htop` | Interactive process monitor, if installed
+
+`ps aux` | List running processes
+
+`free -h` | Memory usage
+
+`df -h` | Disk space
+
+`du -sh /var/log` | Directory size
+
+`uptime` | System uptime and load average
+
+`who` | Logged-in users
+
+`w` | Logged-in users and activity
+
+### **Check high CPU processes**
+
+```
+ps aux --sort=-%cpu | head
+```
+
+### **Check high memory processes**
+
+```
+ps aux --sort=-%mem | head
+```
+
+### **Check memory**
+
+```
+free -h
+```
+
+### **Check disk space**
+
+```
+df -h
+```
+
+**Interview scenario:** Server is responding slowly. What will you check?
+
+- CPU usage: `top`
+- Memory usage: `free -h`
+- Disk usage: `df -h`
+- Processes: `ps aux`
+- System logs: `journalctl` or `/var/log/syslog`
+- Network connectivity: `ping`, `ss`, `curl`
+
+## **4. Network troubleshooting commands**
+Must know for Cloudflare
+
+Command | Purpose
+
+`ip addr` | Display IP addresses
+
+`ip route` | Display routing table
+
+`ping` | Test network reachability
+
+`traceroute` | Trace network path
+
+`ss -tulnp` | Show listening ports and sockets
+
+`netstat` | Network statistics (legacy)
+
+`nslookup` | DNS lookup
+
+`dig` | Detailed DNS lookup
+
+`curl` | Test HTTP/HTTPS requests
+
+`wget` | Download resources
+
+`tcpdump` | Capture and analyse packets
+
+### **A. Check IP address**
+
+```
+ip addr
+```
+
+Shows network interfaces, assigned IP addresses and interface status.
+
+### **B. Check routing**
+
+```
+ip route
+```
+
+Shows how the Linux machine decides where to send packets.
+
+### **C. Test connectivity**
+
+```
+ping -c 4 example.com
+```
+
+Sends four ICMP Echo Requests.
+
+Possible outcomes:
+
+- Successful replies: Reachability is demonstrated.
+- Packet loss: Possible network issue, filtering or congestion.
+- No replies: Does not automatically prove the host is down; ICMP may be blocked.
+
+### **D. DNS troubleshooting**
+
+```
+nslookup example.com
+```
+
+Detailed DNS information:
+
+```
+dig example.com
+```
+
+Check specific record types:
+
+```
+dig example.com A
+dig example.com MX
+dig example.com NS
+dig example.com AAAA
+```
+
+### **E. Check listening ports**
+
+```
+ss -tulnp
+```
+
+Understand the options:
+
+- `t` = TCP.
+- `u` = UDP.
+- `l` = Listening.
+- `n` = Numeric addresses and ports.
+- `p` = Process information.
+Check a specific port:
+
+```
+sudo ss -tulnp | grep ':443'
+```
+
+### **F. Test HTTP/HTTPS**
+
+```
+curl -I https://example.com
+```
+
+Shows response headers.
+
+Verbose TLS/HTTP troubleshooting:
+
+```
+curl -v https://example.com
+```
+
+Check only HTTP status:
+
+```
+curl -s -o /dev/null -w "%{http_code}\n" https://example.com
+```
+
+### **G. Traceroute**
+
+```
+traceroute example.com
+```
+
+Helps examine the path packets take toward a destination.
+
+On Ubuntu, install `traceroute` if the command is not available:
+
+```
+sudo apt install traceroute
+```
+
+### **H. tcpdump – Very important**
+`tcpdump` is a command-line packet capture and analysis tool.
+
+Capture traffic on an interface:
+
+```
+sudo tcpdump -i any
+```
+
+Capture TCP traffic:
+
+```
+sudo tcpdump -i any tcp
+```
+
+Capture traffic on port 443:
+
+```
+sudo tcpdump -i any port 443
+```
+
+Capture DNS traffic:
+
+```
+sudo tcpdump -i any port 53
+```
+
+Capture ICMP traffic:
+
+```
+sudo tcpdump -i any icmp
+```
+
+Save packet capture:
+
+```
+sudo tcpdump -i any -w capture.pcap
+```
+
+Read a previously saved capture:
+
+```
+tcpdump -r capture.pcap
+```
+
+[Troubleshoot Like a Pro: Must-Know Network Tools | by Ekant Mate (AWS APN Ambassador) | Medium](https://images.openai.com/static-rsc-4/sP9c5mWGniq7nOJBPlZX61EKJagvrJPmfNYA_dZzFVIHP-rzau1-DP4g3yYq5tshHokvIqRhY4hljq419cgNQQ4sA9Tut2s84VjZ7B5YTB9fpY91qoGHSeFcgf0oEolsW2MYdadLipEV7UWi2LjpabbgozcyjxgZF2ug-Y4CC0g?purpose=inline)[ekantmate.medium.com](https://ekantmate.medium.com/troubleshoot-like-a-pro-must-know-network-tools-39104f303bfa?utm_source=chatgpt.com)
+
+**Interview question: What is tcpdump?**
+
+> tcpdump is a command-line packet analysis tool used to capture and inspect network traffic. It helps investigate network connectivity issues, suspicious packets, protocol behaviour and traffic patterns. I can filter traffic by protocol, port or interface and save packet captures for further analysis in Wireshark.
+
+## **5. Service troubleshooting with systemctl and journalctl**
+These commands are useful when a service is not working.
+
+### **Check service status**
+
+```
+sudo systemctl status nginx
+```
+
+### **Start a service**
+
+```
+sudo systemctl start nginx
+```
+
+### **Stop a service**
+
+```
+sudo systemctl stop nginx
+```
+
+### **Restart a service**
+
+```
+sudo systemctl restart nginx
+```
+
+### **Enable service at boot**
+
+```
+sudo systemctl enable nginx
+```
+
+### **Check service logs**
+
+```
+sudo journalctl -u nginx
+```
+
+Follow logs live:
+
+```
+sudo journalctl -u nginx -f
+```
+
+Recent logs:
+
+```
+sudo journalctl -u nginx -n 100
+```
+
+## **6. Bash scripting fundamentals**
+Bash is a command-line shell and scripting language commonly used for Linux administration and automation.
+
+Basic script:
+
+```
+#!/bin/bash
+
+echo "Starting security monitoring"
+
+date
+
+hostname
+
+uptime
+```
+
+Save as `system_check.sh`.
+
+Execute:
+
+```
+chmod +x system_check.sh
+./system_check.sh
+```
+
+### **Variables**
+
+```
+#!/bin/bash
+
+USERNAME="rajeev"
+echo "Current analyst: $USERNAME"
+```
+
+### **If/else condition**
+
+```
+#!/bin/bash
+
+if [ -f "/var/log/auth.log" ]; then
+    echo "Authentication log exists"
+else
+    echo "Authentication log not found"
+fi
+```
+
+### **For loop**
+
+```
+#!/bin/bash
+
+for service in ssh nginx
+do
+    systemctl is-active "$service"
+done
+```
+
+### **Functions**
+
+```
+#!/bin/bash
+
+check_service() {
+    systemctl status "$1" --no-pager
+}
+
+check_service ssh
+```
+
+## **7. Practical SOC Bash exercise**
+Let's create a simple script to count SSH authentication failures.
+
+```
+#!/bin/bash
+
+LOG_FILE="/var/log/auth.log"
+
+if [ ! -r "$LOG_FILE" ]; then
+    echo "Cannot read authentication log"
+    exit 1
+fi
+
+FAILED=$(grep -c "Failed password" "$LOG_FILE")
+
+echo "SSH failed login attempts: $FAILED"
+```
+
+Run:
+
+```
+chmod +x ssh_check.sh
+sudo ./ssh_check.sh
+```
+
+Expected output:
+
+```
+SSH failed login attempts: 12
+```
+
+The number is just an example; your actual output depends on the log.
+
+This is a basic log-analysis automation exercise, not a complete brute-force detector. A production detector would also correlate source IPs, time windows, successful logins and account context.
+
