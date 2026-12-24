@@ -300,3 +300,93 @@ Correct response:
 
 > I would remain calm and professional, acknowledge the customer's concern and avoid making assumptions. I would communicate confirmed findings, explain the actions being taken and provide a clear next-update timeline. My focus would be to maintain transparency, demonstrate ownership and resolve the issue while following the SLA.
 
+
+# **Part 4: SLA Management**
+
+## **1. What is SLA?**
+SLA = Service Level Agreement.
+
+SLA is a formal agreement between a service provider and customer that defines expected service standards and commitments.
+
+It may include:
+
+- Response time.
+- Resolution targets.
+- Availability.
+- Support hours.
+- Escalation procedures.
+- Communication frequency.
+Example:
+
+A customer support contract might specify a critical incident acknowledgement target of 15 minutes.
+
+This means the team needs to acknowledge the incident within the agreed timeframe.
+
+**Important:** Response time and resolution time are different.
+
+Term | Meaning
+
+Response time | Time taken to acknowledge/respond
+
+Resolution time | Time taken to resolve the issue
+
+Availability | Percentage of time service is available
+
+Escalation time | Time within which issue must be escalated
+
+Update frequency | How frequently customer receives updates
+
+## **2. SLA priority and severity**
+Generally, organizations use severity categories such as:
+
+Severity | Example | Priority
+
+P1 / Critical | Major service outage | Highest
+
+P2 / High | Significant service degradation | High
+
+P3 / Medium | Limited functionality affected | Normal
+
+P4 / Low | Minor issue or information request | Lower
+
+Exact definitions and time targets depend on the customer contract and internal policy.
+
+## **3. How to prioritize multiple incidents?**
+Suppose tumhare paas 3 alerts hain:
+
+- Incident A: Enterprise customer's website unavailable.
+- Incident B: Suspicious login attempts on one account.
+- Incident C: Low-severity malware detection on a test endpoint.
+Prioritization should consider:
+
+1. Business impact.
+2. Security severity.
+3. Scope of affected systems/users.
+4. Exploitation status.
+5. SLA deadlines.
+6. Availability of mitigation.
+A reasonable initial approach is to prioritize the customer outage, while ensuring the other incidents are assigned and monitored rather than ignored.
+
+## **4. SLA breach kya hota hai?**
+Jab agreed service commitment meet nahi hota, usse SLA breach kaha ja sakta hai.
+
+Example:
+
+- Required acknowledgement: 15 minutes.
+- Actual acknowledgement: 30 minutes.
+If the contract's clock and conditions apply, this may be an SLA breach.
+
+### **SLA breach prevent kaise karenge?**
+
+- Monitor incident timers.
+- Prioritize based on severity and impact.
+- Escalate early.
+- Maintain clear ownership.
+- Use incident queues and dashboards.
+- Provide timely customer updates.
+- Perform proper shift handovers.
+
+### **Interview question: How do you manage multiple critical incidents?**
+
+> I would first assess each incident based on business impact, severity, affected services and SLA requirements. I would prioritise the most critical customer-impacting incident, ensure other incidents are assigned and tracked, and escalate when additional support is needed. I would continuously monitor SLA timers and maintain communication with affected customers.
+
