@@ -566,3 +566,120 @@ Next analyst ko ye information do:
 
 > A runbook provides documented steps for handling a specific operational or security scenario, while an incident ticket records the incident, evidence, investigation, actions and resolution. I would keep tickets accurate and updated throughout the incident lifecycle. During shift handover, I would communicate the current status, completed actions, pending tasks, SLA deadlines and next steps to ensure continuity.
 
+
+# **Part 6: RCA – Root Cause Analysis**
+Very important
+
+## **1. What is RCA?**
+RCA = Root Cause Analysis.
+
+RCA ek structured investigation hai jiska objective incident ke actual underlying cause ko identify karna hota hai.
+
+Important difference:
+
+- Symptom: Website slow ho gayi.
+- Incident: Website availability affected.
+- Root cause: Underlying technical issue jiski wajah se availability affect hui.
+Example:
+
+Website slow hai.
+
+Possible causes:
+
+- DDoS attack.
+- Database overload.
+- Network congestion.
+- Application bug.
+- Infrastructure failure.
+Sirf website slow hone ko root cause nahi keh sakte. Evidence collect karke actual cause establish karna padega.
+
+## **2. RCA ka objective**
+
+- Root cause identify karna.
+- Contributing factors identify karna.
+- Business impact understand karna.
+- Corrective action define karna.
+- Future recurrence prevent karna.
+
+## **3. RCA investigation steps**
+
+1. **Define the incident**
+
+What happened? Which services were affected?
+2. **Build the timeline**
+
+When did the incident start, when was it detected and when was it mitigated?
+3. **Collect evidence**
+
+SIEM alerts, firewall logs, WAF events, server logs, network telemetry and monitoring metrics.
+4. **Identify the root cause**
+
+Determine what actually caused the incident, using evidence.
+5. **Identify contributing factors**
+
+Weak controls, missing monitoring, configuration issues or delayed detection.
+6. **Define corrective and preventive actions**
+
+Fix the issue and reduce the likelihood of recurrence.
+
+## **4. Five Whys technique**
+Ye RCA ki popular technique hai.
+
+Example:
+
+**Problem:** Website unavailable.
+
+1. Why? Application server overloaded tha.
+2. Why? Bahut saari requests aa rahi thi.
+3. Why? Automated traffic ne expensive API endpoint target kiya.
+4. Why? Endpoint par suitable rate limiting nahi thi.
+5. Why? API protection policy mein endpoint-specific threshold configured nahi tha.
+Potential root cause: Endpoint-specific abuse protection ki missing configuration.
+
+Preventive actions:
+
+- Endpoint-specific rate limiting.
+- API monitoring.
+- Detection rule improvement.
+- Load testing.
+- Runbook update.
+Note: Five Whys investigation aid hai; final RCA ko logs aur technical evidence se support karna zaroori hai.
+
+## **5. RCA report format**
+
+Section | What to include
+
+Incident summary | What happened
+
+Timeline | Important timestamps
+
+Business impact | Services/users affected
+
+Detection | How incident was identified
+
+Root cause | Actual underlying cause
+
+Contributing factors | Other conditions
+
+Response actions | Containment and remediation
+
+Recovery | How service restored
+
+Preventive actions | Long-term improvements
+
+## **6. RCA vs Incident Report**
+
+RCA | Incident report
+
+Focuses on why it happened | Documents what happened
+
+Identifies root cause | Documents timeline and impact
+
+Explains contributing factors | Records response and actions
+
+Recommends prevention | Records outcome and resolution
+
+### **Interview answer: What is RCA?**
+
+> Root Cause Analysis is the process of identifying the underlying reason an incident occurred. I would build an accurate incident timeline, review logs and monitoring data, identify the actual cause and contributing factors, and recommend corrective and preventive actions. The objective is not only to resolve the incident but also to prevent recurrence.
+
