@@ -1350,3 +1350,55 @@ These are illustrative investigation timestamps, not Cloudflare's actual SLA com
 > 
 > Finally, I would continuously monitor service availability, validate that legitimate traffic is not being blocked, communicate updates to the customer and document the incident for RCA.
 
+
+# **Part 10: Interview Questions – Test Your Knowledge**
+Here are 10 questions. Try answering without looking at the explanations.
+
+**Incident response assessment**
+
+1 of 10
+
+**What is the main purpose of incident response?**
+
+Only block IP addresses
+Identify, contain, resolve and learn from security incidents
+Only create tickets
+Only monitor logs
+
+PreviousCheck answer
+Correct answers so far
+
+**0****/****10**
+
+# **Part 11: Your two-day revision checklist**
+**Study progress**
+
+# **0****%**
+
+0 of 16 topics completed
+
+Incident response lifecycle and its six stages
+Difference between L1, L2 and L3
+When and how to escalate an incident
+Customer communication during an active incident
+Handling an angry customer professionally
+SLA, response time and resolution time
+Prioritising multiple incidents
+Runbook versus playbook
+Incident ticket fields and shift handover
+RCA and Five Whys technique
+Linux navigation and log commands
+Process, CPU, memory and disk troubleshooting
+Network commands: dig, curl, ss, ping, traceroute
+tcpdump packet capture
+Bash variables, loops, conditions and scripts
+Full DDoS customer incident scenario
+
+## **My recommendation for your interview**
+In these two days, focus on three things:
+
+1. **Operational thinking:** Know when to investigate, contain, escalate and communicate.
+2. **Technical troubleshooting:** Practise Linux, Bash, DNS, HTTP, TLS and packet analysis commands.
+3. **Ownership:** Be able to explain how you keep an incident moving, meet SLA requirements and hand over properly.
+Since you already work in Airtel SOC, prepare at least two genuine examples from your work: one alert investigation and one incident escalation. Explain what you personally did, which tools you used and what the outcome was. Don't claim a resolution or customer-facing responsibility unless you actually handled it.
+
