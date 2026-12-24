@@ -1184,3 +1184,123 @@ The number is just an example; your actual output depends on the log.
 
 This is a basic log-analysis automation exercise, not a complete brute-force detector. A production detector would also correlate source IPs, time windows, successful logins and account context.
 
+
+# **Part 8: Practical Troubleshooting Scenarios**
+Now connect all these topics to the Cloudflare role.
+
+## **Scenario 1: Website is unavailable**
+**Customer:** Our website is not accessible.
+
+Your investigation:
+
+1. Check whether the issue is affecting all users or selected users.
+2. Check DNS resolution using `dig`.
+3. Check HTTP response using `curl`.
+4. Check TLS/certificate errors.
+5. Check origin server availability.
+6. Review WAF and DDoS events.
+7. Identify network or application errors.
+8. Apply authorised mitigation or escalate.
+9. Verify service recovery.
+Useful commands:
+
+```
+dig example.com
+curl -Iv https://example.com
+ping -c 4 example.com
+traceroute example.com
+```
+
+## **Scenario 2: Server CPU suddenly reaches 100%**
+Investigate:
+
+```
+top
+```
+
+```
+ps aux --sort=-%cpu | head
+```
+
+Then check:
+
+- Which process is consuming CPU?
+- Is there abnormal application traffic?
+- Are repeated requests hitting a particular endpoint?
+- Are there suspicious processes?
+- Are application errors increasing?
+Don't immediately kill a process without understanding what it does and following the incident procedure.
+
+## **Scenario 3: SSH brute-force attack**
+Investigate:
+
+```
+sudo grep "Failed password" /var/log/auth.log
+```
+
+Check active connections:
+
+```
+sudo ss -tn
+```
+
+Check login history:
+
+```
+last
+```
+
+Check current logged-in users:
+
+```
+who
+```
+
+Then:
+
+- Identify source IPs.
+- Correlate failed and successful logins.
+- Verify whether the account is legitimate.
+- Follow approved blocking and escalation procedures.
+
+## **Scenario 4: HTTPS website shows certificate error**
+Investigate:
+
+```
+curl -Iv https://example.com
+```
+
+Check certificate details:
+
+```
+openssl s_client -connect example.com:443 -servername example.com
+```
+
+Check:
+
+- Certificate expiration.
+- Hostname/SAN matching.
+- Certificate chain.
+- Intermediate CA.
+- TLS version compatibility.
+- SNI configuration.
+
+## **Scenario 5: DNS resolution failure**
+Investigate:
+
+```
+dig example.com
+```
+
+```
+nslookup example.com
+```
+
+Check:
+
+- DNS server response.
+- A/AAAA records.
+- CNAME records.
+- DNS propagation or configuration.
+- Whether failure is local or widespread.
+
