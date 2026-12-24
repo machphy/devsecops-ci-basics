@@ -215,3 +215,88 @@ L1 analyst ko incident ka ownership aur documentation maintain karna chahiye, ac
 
 > L1 is responsible for monitoring, initial triage and identifying suspicious activity. L2 performs deeper investigation, correlation and advanced incident handling. L3 handles complex technical issues, product-level troubleshooting and engineering-related remediation. Escalation ensures the incident reaches the appropriate expertise while maintaining ownership and proper communication.
 
+
+# **Part 3: Customer Communication**
+Critical for Cloudflare Response Engineer
+Cloudflare role mein tumhe enterprise customers ke saath active incidents ke during communicate karna padega.
+
+Technical knowledge important hai, lekin customer ko incident samjhana bhi equally important hai.
+
+## **1. Customer communication ke principles**
+
+### **A. Be clear**
+Customer ko simple language mein explain karo.
+
+Avoid:
+
+> We are experiencing anomalous TCP SYN behaviour with asymmetric packet flow and potential volumetric saturation.
+Better:
+
+> We are observing an unusually high volume of connection requests, which may be affecting your service availability.
+
+### **B. Be accurate**
+Agar root cause confirm nahi hua, toh speculation mat karo.
+
+Incorrect:
+
+> Your server has definitely been compromised.
+Better:
+
+> We are investigating unusual traffic patterns. We have not yet confirmed the root cause.
+
+### **C. Be timely**
+Customer ko agreed communication schedule ke according update dena.
+
+Even if there is no major change, provide a meaningful update.
+
+### **D. Show ownership**
+Customer ko feel hona chahiye ki incident actively investigate ho raha hai.
+
+### **E. Explain impact**
+Customer ko clearly batao:
+
+- What happened?
+- What is affected?
+- What are we doing?
+- What is the current status?
+- What is the next update?
+
+## **2. Incident communication structure**
+Remember this structure:
+
+**Acknowledge → Impact → Investigation → Action → Next Update**
+
+Example:
+
+> We acknowledge the reported service disruption. Our monitoring indicates an increase in unusual traffic targeting your application. We are currently analysing the traffic patterns and reviewing the appropriate mitigation options. We will continue monitoring the service and provide another update by [time].
+
+## **3. Different customer situations**
+
+Situation | How to communicate
+
+Incident detected | Acknowledge and explain initial findings
+
+Investigation ongoing | Share confirmed observations
+
+Mitigation applied | Explain action and current impact
+
+Issue unresolved | Explain blockers and escalation
+
+Service recovered | Confirm recovery and monitoring
+
+Incident closed | Share summary and next steps
+
+## **4. Handling an angry customer**
+Imagine customer says:
+
+> Our website has been down for 30 minutes. Why has your team not fixed it?
+Incorrect response:
+
+> This is not our fault. Please wait.
+Correct response:
+
+> I understand the impact this is having on your business, and I apologise for the disruption. Our team is actively investigating the issue. We have identified unusual traffic patterns and are evaluating mitigation measures. I will keep you informed of our progress and share the next update by [time].
+**Interview answer:**
+
+> I would remain calm and professional, acknowledge the customer's concern and avoid making assumptions. I would communicate confirmed findings, explain the actions being taken and provide a clear next-update timeline. My focus would be to maintain transparency, demonstrate ownership and resolve the issue while following the SLA.
+
