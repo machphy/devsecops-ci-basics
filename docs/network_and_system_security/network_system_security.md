@@ -113,15 +113,13 @@ root-cause evidence, contributing factors, and corrective actions. RCA should
 identify preventive controls and assign measurable follow-up work rather than
 only naming a single human error.
 
-# 26-27 December: Deep Attack Scenarios
+# 26 December: Deep Attack Scenarios
 
 ## Topics
 
 - Real-world DDoS investigation
 - Suspicious traffic analysis
 - Wireshark and tcpdump
-- BGP route hijacking
-- Complex troubleshooting scenarios
 
 ## 1. Real-world DDoS investigation
 
