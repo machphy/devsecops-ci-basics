@@ -237,6 +237,13 @@ If a packet capture is unavailable, use flow logs and control-plane counters.
 Absence of packets in the capture is evidence only about that capture point:
 it does not prove an upstream or downstream device saw nothing.
 
+# 27 December: Routing and Complex Troubleshooting
+
+## Topics
+
+- BGP route hijacking
+- Complex troubleshooting scenarios
+
 ## 4. BGP route hijacking
 
 A BGP route hijacking is suspected when a provider's route visibility changes
