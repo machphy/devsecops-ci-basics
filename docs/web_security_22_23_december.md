@@ -113,6 +113,8 @@ traffic baselines, bursts, client identity, and customer-specific needs.
 
 Rate limiting is distinct from WAF inspection: a WAF identifies malicious
 content and patterns, while rate limiting controls request frequency.
+For request-rate calculations, algorithm tradeoffs, and operational guidance,
+see the [rate limiting basics guide](api_security/rate_limiting_basics.md).
 
 ## False-Positive Investigation
 

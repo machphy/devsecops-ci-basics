@@ -14,7 +14,11 @@ Topics covered include:
 * Secrets detection
 * CI/CD pipeline security
 * API security testing
+* API rate limiting and traffic management
 * Infrastructure security basics
+
+For a beginner-friendly introduction, see the
+[rate limiting basics guide](docs/api_security/rate_limiting_basics.md).
 
 ## Project Structure
 
